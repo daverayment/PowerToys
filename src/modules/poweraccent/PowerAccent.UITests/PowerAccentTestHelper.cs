@@ -628,6 +628,15 @@ internal static class PowerAccentTestHelper
             "Centering a one-line description should preserve the existing toolbar height.");
     }
 
+    internal static (double WidthDip, double HeightDip) MeasureToolbarSizeDip(UITestBase testBase, Session toolbar)
+    {
+        MeasureCharacterListHeightDip(testBase, toolbar);
+        var bounds = GetStableVisibleBounds(toolbar);
+        var dpiScale = GetDpiForWindow(new IntPtr(toolbar.WindowHandle)) / 96d;
+        Assert.IsTrue(dpiScale > 0, "Could not determine Quick Accent window DPI.");
+        return ((bounds.Right - bounds.Left) / dpiScale, (bounds.Bottom - bounds.Top) / dpiScale);
+    }
+
     internal static void AssertKeyboardNavigationScrollsIntoView(
         UITestBase testBase,
         Session toolbar,
